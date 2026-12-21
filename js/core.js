@@ -287,7 +287,7 @@
   }
 
   function updateNavActive(routeName) {
-    var tab = (routeName === 'letters' || routeName === 'words') ? 'courses' : routeName;
+    var tab = (routeName === 'letters' || routeName === 'words' || routeName === 'sentences') ? 'courses' : routeName;
     document.querySelectorAll('.nav-item').forEach(function(a) {
       if (a.dataset.tab === tab) a.classList.add('active');
       else a.classList.remove('active');

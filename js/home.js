@@ -1,4 +1,4 @@
-/* 第 3 階段首頁與課程入口 */
+/* 第 4 階段首頁與課程入口 */
 (function() {
   'use strict';
 
@@ -30,8 +30,9 @@
         '<div class="card">' +
           '<h2 class="card-title">快速開始</h2>' +
           '<div class="btn-row">' +
-            '<a href="#words" class="btn">核心單字</a>' +
-            '<a href="#letters" class="btn btn-outline">字母與六聲調</a>' +
+            '<a href="#sentences" class="btn">句型與對話</a>' +
+            '<a href="#words" class="btn btn-outline">核心單字</a>' +
+            '<a href="#letters" class="btn btn-outline">字母聲調</a>' +
           '</div>' +
         '</div>';
     });
@@ -40,6 +41,7 @@
   function renderCourses(container) {
     VLC.setHeaderTitle('課程');
     var wordCount = (window.VLC_DATA.words || []).length;
+    var sentCount = (window.VLC_DATA.sentences || []).length;
     container.innerHTML =
       '<div class="card">' +
         '<h2 class="card-title">階段 2：字母與六聲調</h2>' +
@@ -50,6 +52,11 @@
         '<h2 class="card-title">階段 3：核心單字與分類瀏覽</h2>' +
         '<p>收錄 ' + wordCount + ' 個高頻生活單字，支援分類篩選、收藏、發音提示與單字測驗。</p>' +
         '<a href="#words" class="btn btn-block">進入核心單字</a>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h2 class="card-title">階段 4：句型與情境對話</h2>' +
+        '<p>收錄 ' + sentCount + ' 組實用生活句型與情境對話，支援分類瀏覽、隱藏中文跟讀、收藏與逐句慢速播放。</p>' +
+        '<a href="#sentences" class="btn btn-block">進入句型與情境對話</a>' +
       '</div>';
   }
 
