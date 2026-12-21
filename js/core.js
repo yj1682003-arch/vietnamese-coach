@@ -1,4 +1,4 @@
-/* 第 2 階段核心模組：hash 路由、IndexedDB (vlc)、Leitner 複習引擎、語音 */
+/* 第 3 階段核心模組：hash 路由、IndexedDB (vlc)、Leitner 複習引擎、語音 */
 (function() {
   'use strict';
 
@@ -150,7 +150,7 @@
     }).then(function() {
       return idbPut('history', {
         date: today,
-        type: type || 'stage2',
+        type: type || 'stage3',
         itemId: itemId,
         result: isCorrect ? 'correct' : 'wrong'
       });
@@ -287,7 +287,7 @@
   }
 
   function updateNavActive(routeName) {
-    var tab = routeName === 'letters' ? 'courses' : routeName;
+    var tab = (routeName === 'letters' || routeName === 'words') ? 'courses' : routeName;
     document.querySelectorAll('.nav-item').forEach(function(a) {
       if (a.dataset.tab === tab) a.classList.add('active');
       else a.classList.remove('active');
