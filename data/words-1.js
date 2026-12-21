@@ -1,4 +1,4 @@
-/* 第 3 階段教材：核心單字第 1 集（30 個高頻生活單字） */
+/* 第 3 階段教材：核心單字第 1 集（50 個高頻生活單字） */
 window.VLC_DATA.words = window.VLC_DATA.words.concat([
   // 問候與禮貌
   { id: 'w001', cat: '問候與禮貌', vi: 'xin chào', zh: '你好', note: '通用禮貌問候', example_vi: 'Xin chào, tôi là người Đài Loan.', example_zh: '你好，我是台灣人。' },
@@ -38,5 +38,33 @@ window.VLC_DATA.words = window.VLC_DATA.words.concat([
   { id: 'w027', cat: '交通與問路', vi: 'rẽ phải', zh: '右轉', note: '南越常說 quẹo phải', example_vi: 'Đi thẳng rồi rẽ phải.', example_zh: '直走然後右轉。' },
   { id: 'w028', cat: '交通與問路', vi: 'đi thẳng', zh: '直走', note: '指路必學', example_vi: 'Bạn đi thẳng một chút.', example_zh: '你再直走一下。' },
   { id: 'w029', cat: '交通與問路', vi: 'sân bay', zh: '機場', note: 's 南越微捲舌／北越「ㄙ」', example_vi: 'Tôi muốn đi sân bay.', example_zh: '我想去機場。' },
-  { id: 'w030', cat: '交通與問路', vi: 'gần', zh: '近', note: '形容距離', example_vi: 'Quán cà phê rất gần đây.', example_zh: '咖啡廳離這裡很近。' }
+  { id: 'w030', cat: '交通與問路', vi: 'gần', zh: '近', note: '形容距離', example_vi: 'Quán cà phê rất gần đây.', example_zh: '咖啡廳離這裡很近。' },
+
+  // 家庭與人物
+  { id: 'w031', cat: '家庭與人物', vi: 'gia đình', zh: '家庭', note: 'gi 南越近「ㄧ」／北越近「ㄗ」', example_vi: 'Gia đình tôi có bốn người.', example_zh: '我家有四個人。' },
+  { id: 'w032', cat: '家庭與人物', vi: 'bố / ba', zh: '爸爸', note: '北越常用 bố，南越常用 ba', example_vi: 'Ba tôi thích uống trà.', example_zh: '我爸爸喜歡喝茶。' },
+  { id: 'w033', cat: '家庭與人物', vi: 'mẹ / má', zh: '媽媽', note: '北越常用 mẹ，南越常用 má', example_vi: 'Mẹ nấu ăn rất ngon.', example_zh: '媽媽煮飯很好吃。' },
+  { id: 'w034', cat: '家庭與人物', vi: 'vợ', zh: '太太／妻子', note: 'nặng 聲調，短促低降', example_vi: 'Đây là vợ tôi.', example_zh: '這是我太太。' },
+  { id: 'w035', cat: '家庭與人物', vi: 'chồng', zh: '先生／丈夫', note: 'huyền 聲調', example_vi: 'Chồng cô ấy làm ở Đài Loan.', example_zh: '她的先生在台灣工作。' },
+  { id: 'w036', cat: '家庭與人物', vi: 'bạn', zh: '朋友', note: 'nặng 聲調', example_vi: 'Bạn tôi rất tốt bụng.', example_zh: '我的朋友人很好。' },
+
+  // 餐飲與點餐（擴充）
+  { id: 'w037', cat: '餐飲與點餐', vi: 'trà đá', zh: '冰茶', note: '越南餐廳常見免費或平價冰茶', example_vi: 'Cho tôi một ly trà đá.', example_zh: '請給我一杯冰茶。' },
+  { id: 'w038', cat: '餐飲與點餐', vi: 'bánh mì', zh: '越南法國麵包', note: '國民小吃', example_vi: 'Tôi muốn mua một ổ bánh mì.', example_zh: '我想買一個法國麵包。' },
+  { id: 'w039', cat: '餐飲與點餐', vi: 'cơm', zh: '米飯', note: 'ơ 發音放鬆「呃」', example_vi: 'Bạn ăn cơm chưa?', example_zh: '你吃飯了嗎？' },
+  { id: 'w040', cat: '餐飲與點餐', vi: 'không đá', zh: '去冰', note: '點飲料超實用', example_vi: 'Cà phê nóng hoặc không đá nhé.', example_zh: '熱咖啡或是去冰喔。' },
+  { id: 'w041', cat: '餐飲與點餐', vi: 'cay', zh: '辣', note: '點餐提醒不辣用 không cay', example_vi: 'Món này hơi cay.', example_zh: '這道菜有點辣。' },
+
+  // 時間與日常（擴充）
+  { id: 'w042', cat: '時間與日常', vi: 'hôm qua', zh: '昨天', note: '時間詞', example_vi: 'Hôm qua trời mưa.', example_zh: '昨天下雨了。' },
+  { id: 'w043', cat: '時間與日常', vi: 'cuối tuần', zh: '週末', note: '常用於約時間', example_vi: 'Cuối tuần bạn rảnh không?', example_zh: '你週末有空嗎？' },
+  { id: 'w044', cat: '時間與日常', vi: 'thích', zh: '喜歡', note: 'th 為送氣「ㄊ」', example_vi: 'Tôi rất thích nghe nhạc.', example_zh: '我很喜歡聽音樂。' },
+  { id: 'w045', cat: '時間與日常', vi: 'học', zh: '學習', note: '詞尾 c 短促收尾', example_vi: 'Tôi học tiếng Việt mỗi ngày.', example_zh: '我每天學越南語。' },
+  { id: 'w046', cat: '時間與日常', vi: 'hiểu', zh: '懂／了解', note: 'hỏi 聲調', example_vi: 'Tôi hiểu rồi.', example_zh: '我懂了。' },
+
+  // 數字與購物（擴充）
+  { id: 'w047', cat: '數字與購物', vi: 'ba', zh: '三', note: '基數詞', example_vi: 'Ba mươi nghìn đồng.', example_zh: '三萬越南盾。' },
+  { id: 'w048', cat: '數字與購物', vi: 'bốn', zh: '四', note: '基數詞', example_vi: 'Bốn người đi cùng nhau.', example_zh: '四個人一起去。' },
+  { id: 'w049', cat: '數字與購物', vi: 'năm', zh: '五／年', note: '視語境為數字或年份', example_vi: 'Năm giờ chiều gặp nhé.', example_zh: '下午五點見喔。' },
+  { id: 'w050', cat: '數字與購物', vi: 'tiền mặt', zh: '現金', note: '付款方式', example_vi: 'Tôi trả bằng tiền mặt.', example_zh: '我付現金。' }
 ]);

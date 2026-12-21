@@ -22,7 +22,25 @@ window.VLC_DATA.sentences = window.VLC_DATA.sentences.concat([
   { id: 's013', cat: '交通與問路', vi: 'Xin hỏi nhà vệ sinh ở đâu?', zh: '請問洗手間在哪裡？', note: 'Xin hỏi 表示「請問」' },
   { id: 's014', cat: '交通與問路', vi: 'Đi thẳng rồi rẽ trái ở ngã tư.', zh: '直走然後在十字路口左轉。', note: '南越常用 quẹo trái' },
   { id: 's015', cat: '交通與問路', vi: 'Từ đây đến sân bay mất bao lâu?', zh: '從這裡到機場要多久？', note: 'mất bao lâu 問花費時間' },
-  { id: 's016', cat: '交通與問路', vi: 'Làm ơn chở tôi đến địa chỉ này.', zh: '麻煩載我到這個地址。', note: '搭車出示地圖時使用' }
+  { id: 's016', cat: '交通與問路', vi: 'Làm ơn chở tôi đến địa chỉ này.', zh: '麻煩載我到這個地址。', note: '搭車出示地圖時使用' },
+
+  // 家庭與日常溝通
+  { id: 's017', cat: '家庭與日常', vi: 'Bạn ăn cơm chưa?', zh: '你吃飯了嗎？', note: '越南人見面常用問候語' },
+  { id: 's018', cat: '家庭與日常', vi: 'Tôi ăn rồi, cảm ơn bạn.', zh: '我吃過了，謝謝你。', note: 'rồi 表示「已經…了」' },
+  { id: 's019', cat: '家庭與日常', vi: 'Hôm nay trời nóng quá.', zh: '今天天氣太熱了。', note: 'quá 表程度很高' },
+  { id: 's020', cat: '家庭與日常', vi: 'Cuối tuần này bạn có kế hoạch gì không?', zh: '你這個週末有什麼計畫嗎？', note: 'kế hoạch 為計畫' },
+
+  // 餐飲與偏好
+  { id: 's021', cat: '餐飲與點餐', vi: 'Tôi không ăn cay được.', zh: '我不能吃辣。', note: 'không ... được 表不能' },
+  { id: 's022', cat: '餐飲與點餐', vi: 'Cho tôi xem thực đơn nhé.', zh: '請給我看一下菜單喔。', note: 'thực đơn 為菜單' },
+  { id: 's023', cat: '餐飲與點餐', vi: 'Tôi muốn mang về.', zh: '我想要外帶。', note: '內用為 ở đây / tại chỗ' },
+  { id: 's024', cat: '餐飲與點餐', vi: 'Không cần túi ni lông đâu, cảm ơn.', zh: '不用塑膠袋，謝謝。', note: '環保自備購物袋超實用' },
+
+  // 溝通與求救
+  { id: 's025', cat: '問候與寒暄', vi: 'Tôi chưa hiểu, bạn nói lại được không?', zh: '我還沒聽懂，你可以再說一次嗎？', note: 'nói lại 為再說一次' },
+  { id: 's026', cat: '問候與寒暄', vi: 'Từ này tiếng Việt nói như thế nào?', zh: '這個詞越南語怎麼說？', note: 'như thế nào 問「如何」' },
+  { id: 's027', cat: '購物與殺價', vi: 'Tôi trả bằng tiền mặt nhé.', zh: '我付現金喔。', note: 'trả bằng + 付款方式' },
+  { id: 's028', cat: '交通與問路', vi: 'Gần đây có quán cà phê nào ngon không?', zh: '這附近有哪間好喝的咖啡店嗎？', note: 'nào 用於詢問「哪個」' }
 ]);
 
 window.VLC_DATA.dialogues = [
