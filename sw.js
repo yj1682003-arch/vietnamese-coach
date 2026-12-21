@@ -1,5 +1,5 @@
 /* PWA Service Worker - 離線快取與自動更新 */
-const CACHE_NAME = 'vlc-cache-v8';
+const CACHE_NAME = 'vlc-cache-v9';
 const ASSETS = ['./', './index.html', './style.css', './manifest.json', './data/letters.js', './data/words-1.js', './data/sentences-1.js', './data/grammar.js', './js/core.js', './js/home.js', './js/settings.js', './js/letters.js', './js/words.js', './js/sentences.js', './js/grammar.js', './js/listen_speak.js', './js/review.js'];
 
 self.addEventListener('install', function(event) {
