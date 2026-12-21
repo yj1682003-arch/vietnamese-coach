@@ -1,4 +1,4 @@
-/* 第 4 階段首頁與課程入口 */
+/* 第 5 階段首頁與課程入口 */
 (function() {
   'use strict';
 
@@ -30,7 +30,8 @@
         '<div class="card">' +
           '<h2 class="card-title">快速開始</h2>' +
           '<div class="btn-row">' +
-            '<a href="#sentences" class="btn">句型與對話</a>' +
+            '<a href="#review" class="btn">複習中心 (' + dueItems.length + ')</a>' +
+            '<a href="#sentences" class="btn btn-outline">句型對話</a>' +
             '<a href="#words" class="btn btn-outline">核心單字</a>' +
             '<a href="#letters" class="btn btn-outline">字母聲調</a>' +
           '</div>' +
@@ -60,16 +61,6 @@
       '</div>';
   }
 
-  function renderReviewPlaceholder(container) {
-    VLC.setHeaderTitle('複習');
-    container.innerHTML =
-      '<div class="card">' +
-        '<h2 class="card-title">複習中心</h2>' +
-        '<p class="muted">聲調聽辨、字母測驗與單字測驗結果已寫入 IndexedDB 複習引擎；完整複習清單將於後續階段開放。</p>' +
-      '</div>';
-  }
-
   VLC.registerRoute('home', renderHome);
   VLC.registerRoute('courses', renderCourses);
-  VLC.registerRoute('review', renderReviewPlaceholder);
 })();

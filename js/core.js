@@ -326,6 +326,69 @@
     });
   }
 
+
+  function idbClear(storeName) {
+    return openDB().then(function(database) {
+      return new Promise(function(resolve, reject) {
+        var tx = database.transaction(storeName, 'readwrite');
+        var req = tx.objectStore(storeName).clear();
+        req.onsuccess = function() { resolve(); };
+        req.onerror = function() { reject(req.error); };
+      });
+    });
+  }
+
+  function exportAllData() {
+    return Promise.all([
+      idbGetAll('progress'),
+      idbGetAll('history'),
+      idbGetAll('settings'),
+      idbGetAll('meta')
+    ]).then(function(res) {
+      return {
+        app: 'vietnamese_learning_coach',
+        schemaVersion: DB_VERSION,
+        exportedAt: new Date().toISOString(),
+        progress: res[0] || [],
+        history: res[1] || [],
+        settings: res[2] || [],
+        meta: res[3] || []
+      };
+    });
+  }
+
+  function importAllData(payload) {
+    if (!payload || typeof payload !== 'object') {
+      return Promise.reject(new Error('備份檔格式錯誤'));
+    }
+    var prog = Array.isArray(payload.progress) ? payload.progress : [];
+    var hist = Array.isArray(payload.history) ? payload.history : [];
+    var sets = Array.isArray(payload.settings) ? payload.settings : [];
+    return Promise.all([
+      idbClear('progress'),
+      idbClear('history'),
+      idbClear('settings')
+    ]).then(function() {
+      return openDB().then(function(database) {
+        return new Promise(function(resolve, reject) {
+          var tx = database.transaction(['progress', 'history', 'settings'], 'readwrite');
+          var ps = tx.objectStore('progress');
+          var hs = tx.objectStore('history');
+          var ss = tx.objectStore('settings');
+          prog.forEach(function(item) { ps.put(item); });
+          hist.forEach(function(item) {
+            var copy = Object.assign({}, item);
+            delete copy.id;
+            hs.put(copy);
+          });
+          sets.forEach(function(item) { ss.put(item); });
+          tx.oncomplete = function() { resolve(); };
+          tx.onerror = function() { reject(tx.error); };
+        });
+      });
+    }).then(loadSettings);
+  }
+
   window.VLC = {
     init: init,
     nfc: nfc,
@@ -335,6 +398,9 @@
     idbGet: idbGet,
     idbGetAll: idbGetAll,
     idbPut: idbPut,
+    idbClear: idbClear,
+    exportAllData: exportAllData,
+    importAllData: importAllData,
     getSettings: function() { return Object.assign({}, settingsCache); },
     saveSettings: saveSettings,
     recordAnswer: recordAnswer,

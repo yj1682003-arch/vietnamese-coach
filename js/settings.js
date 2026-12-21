@@ -1,4 +1,4 @@
-/* 第 3 階段設定頁 */
+/* 第 5 階段設定頁（含學習設定、語音測試、JSON 備份與還原） */
 (function() {
   'use strict';
 
@@ -48,6 +48,17 @@
           '<button type="button" class="btn" id="btn-test-tts">測試語音（Xin chào）</button>' +
           '<button type="button" class="btn btn-outline" id="btn-test-tts-slow">慢速測試</button>' +
         '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h2 class="card-title">資料備份與還原（JSON）</h2>' +
+        '<p class="muted">可將 IndexedDB 中的學習進度、作答紀錄、收藏與設定匯出為 JSON 檔保存，換手機或清除快取時可隨時還原。</p>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn" id="btn-export-json">匯出備份檔</button>' +
+          '<button type="button" class="btn btn-outline" id="btn-import-trigger">匯入還原</button>' +
+        '</div>' +
+        '<input type="file" id="import-json-file" accept=".json,application/json" style="display:none;">' +
+        '<div id="backup-msg"></div>' +
       '</div>';
 
     document.getElementById('btn-save-settings').onclick = function() {
@@ -72,6 +83,53 @@
     };
     document.getElementById('btn-test-tts-slow').onclick = function() {
       VLC.speak('Xin chào', { slow: true });
+    };
+
+    document.getElementById('btn-export-json').onclick = function() {
+      VLC.exportAllData().then(function(data) {
+        var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'vlc_backup_' + VLC.todayStr() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        document.getElementById('backup-msg').innerHTML =
+          '<div class="alert alert-ok">✅ 已匯出備份檔（含 ' + data.progress.length + ' 筆進度與 ' + data.history.length + ' 筆紀錄）。</div>';
+      }).catch(function(err) {
+        document.getElementById('backup-msg').innerHTML =
+          '<div class="alert alert-err">❌ 匯出失敗：' + VLC.escapeHtml(err && err.message) + '</div>';
+      });
+    };
+
+    var fileInput = document.getElementById('import-json-file');
+    document.getElementById('btn-import-trigger').onclick = function() {
+      fileInput.value = '';
+      fileInput.click();
+    };
+    fileInput.onchange = function(e) {
+      var file = e.target.files && e.target.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function() {
+        try {
+          var parsed = JSON.parse(String(reader.result || '{}'));
+          VLC.importAllData(parsed).then(function() {
+            document.getElementById('backup-msg').innerHTML =
+              '<div class="alert alert-ok">✅ 備份已成功還原！正在重新載入設定…</div>';
+            setTimeout(function() { renderSettings(container); }, 600);
+          }).catch(function(err) {
+            document.getElementById('backup-msg').innerHTML =
+              '<div class="alert alert-err">❌ 還原失敗：' + VLC.escapeHtml(err && err.message) + '</div>';
+          });
+        } catch (err) {
+          document.getElementById('backup-msg').innerHTML =
+            '<div class="alert alert-err">❌ JSON 格式無效：' + VLC.escapeHtml(err && err.message) + '</div>';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
     };
   }
 
