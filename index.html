@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1e5631">
+  <title>我的越南語自學教練</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1 id="page-title">我的越南語自學教練</h1>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <div class="loading-box">載入中...</div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="主要導覽">
+    <a href="#home" class="nav-item" data-tab="home">
+      <span class="nav-icon" aria-hidden="true">🏠</span>
+      <span class="nav-label">首頁</span>
+    </a>
+    <a href="#courses" class="nav-item" data-tab="courses">
+      <span class="nav-icon" aria-hidden="true">📚</span>
+      <span class="nav-label">課程</span>
+    </a>
+    <a href="#review" class="nav-item" data-tab="review">
+      <span class="nav-icon" aria-hidden="true">🔁</span>
+      <span class="nav-label">複習</span>
+    </a>
+    <a href="#settings" class="nav-item" data-tab="settings">
+      <span class="nav-icon" aria-hidden="true">⚙️</span>
+      <span class="nav-label">我的</span>
+    </a>
+  </nav>
+
+  <!-- 全域資料註冊容器 -->
+  <script>
+    window.VLC_DATA = {
+      letters: null,
+      words: [],
+      sentences: []
+    };
+  </script>
+
+  <!-- 教材資料 -->
+  <script src="data/letters.js"></script>
+  <script src="data/words-1.js"></script>
+  <script src="data/sentences-1.js"></script>
+
+  <!-- 核心與功能模組 -->
+  <script src="js/core.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/letters.js"></script>
+  <script src="js/words.js"></script>
+  <script src="js/sentences.js"></script>
+  <script src="js/listening.js"></script>
+  <script src="js/speaking.js"></script>
+  <script src="js/review.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/backup.js"></script>
+
+  <script>
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      navigator.serviceWorker.register('sw.js').catch(function(err) {
+        console.warn('Service Worker 註冊失敗:', err);
+      });
+    }
+    window.addEventListener('DOMContentLoaded', function() {
+      VLC.init();
+    });
+  </script>
+</body>
+</html>
