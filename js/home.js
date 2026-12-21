@@ -1,4 +1,4 @@
-/* 第 1 階段首頁與未完成分頁佔位 */
+/* 第 2 階段首頁與課程入口 */
 (function() {
   'use strict';
 
@@ -28,18 +28,26 @@
     });
   }
 
-  function renderPlaceholder(title, desc) {
-    return function(container) {
-      VLC.setHeaderTitle(title);
-      container.innerHTML =
-        '<div class="card">' +
-          '<h2 class="card-title">' + VLC.escapeHtml(title) + '</h2>' +
-          '<p class="muted">' + VLC.escapeHtml(desc) + '</p>' +
-        '</div>';
-    };
+  function renderCourses(container) {
+    VLC.setHeaderTitle('課程');
+    container.innerHTML =
+      '<div class="card">' +
+        '<h2 class="card-title">階段 2：字母與六聲調</h2>' +
+        '<p>29 個字母、14 組常見組合音、ma 系列六聲調比較，以及聽辨與字母測驗。</p>' +
+        '<a href="#letters" class="btn btn-block">進入字母與六聲調</a>' +
+      '</div>';
+  }
+
+  function renderReviewPlaceholder(container) {
+    VLC.setHeaderTitle('複習');
+    container.innerHTML =
+      '<div class="card">' +
+        '<h2 class="card-title">複習中心</h2>' +
+        '<p class="muted">聲調聽辨與字母測驗結果已寫入 IndexedDB 複習引擎；完整複習清單將於第 5 階段開放。</p>' +
+      '</div>';
   }
 
   VLC.registerRoute('home', renderHome);
-  VLC.registerRoute('courses', renderPlaceholder('課程', '第 1 階段尚未開放課程內容，請先完成語音與設定驗收。'));
-  VLC.registerRoute('review', renderPlaceholder('複習', '第 1 階段尚未開放複習清單，複習任務數已由 IndexedDB 真實計算。'));
+  VLC.registerRoute('courses', renderCourses);
+  VLC.registerRoute('review', renderReviewPlaceholder);
 })();
