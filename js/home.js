@@ -1,4 +1,4 @@
-/* 第 5 階段首頁與課程入口 */
+/* 第 6 階段首頁與課程入口（含文法與造句教室） */
 (function() {
   'use strict';
 
@@ -25,15 +25,15 @@
             '<div class="stat-box"><div class="stat-num">' + dueItems.length + '</div><div class="stat-label">複習任務數</div></div>' +
           '</div>' +
           '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-          '<p class="muted">已收藏項目：' + favCount + ' ｜ 語音狀態：' + (VLC.hasViVoice() ? '系統語音（口音未保證）' : '尚未偵測到越南語語音') + '</p>' +
+          '<p class="muted">已收藏項目：' + favCount + ' ｜ 離線狀態：' + (navigator.onLine ? '線上（已快取 PWA）' : '離線模式') + '</p>' +
         '</div>' +
         '<div class="card">' +
           '<h2 class="card-title">快速開始</h2>' +
           '<div class="btn-row">' +
             '<a href="#review" class="btn">複習中心 (' + dueItems.length + ')</a>' +
+            '<a href="#grammar" class="btn btn-secondary">文法造句</a>' +
             '<a href="#sentences" class="btn btn-outline">句型對話</a>' +
             '<a href="#words" class="btn btn-outline">核心單字</a>' +
-            '<a href="#letters" class="btn btn-outline">字母聲調</a>' +
           '</div>' +
         '</div>';
     });
@@ -43,6 +43,7 @@
     VLC.setHeaderTitle('課程');
     var wordCount = (window.VLC_DATA.words || []).length;
     var sentCount = (window.VLC_DATA.sentences || []).length;
+    var gramCount = (window.VLC_DATA.grammar || []).length;
     container.innerHTML =
       '<div class="card">' +
         '<h2 class="card-title">階段 2：字母與六聲調</h2>' +
@@ -58,6 +59,11 @@
         '<h2 class="card-title">階段 4：句型與情境對話</h2>' +
         '<p>收錄 ' + sentCount + ' 組實用生活句型與情境對話，支援分類瀏覽、隱藏中文跟讀、收藏與逐句慢速播放。</p>' +
         '<a href="#sentences" class="btn btn-block">進入句型與情境對話</a>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h2 class="card-title">文法與造句教室</h2>' +
+        '<p>共 ' + gramCount + ' 個單元：基本語序、人稱代名詞、肯定句、否定句、疑問句、時間表達、數量表達、常用助詞、常見句型、中文轉越南文造句。含重組、填空、中越互譯與句型替換。</p>' +
+        '<a href="#grammar" class="btn btn-block">進入文法與造句教室</a>' +
       '</div>';
   }
 

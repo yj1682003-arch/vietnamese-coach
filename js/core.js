@@ -313,7 +313,15 @@
       .replace(/"/g, '&quot;');
   }
 
+
+  function registerServiceWorker() {
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(function() {});
+    }
+  }
+
   function init() {
+    registerServiceWorker();
     openDB().then(loadSettings).then(function() {
       if (!location.hash) {
         location.replace('#home');
