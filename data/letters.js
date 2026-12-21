@@ -1,1 +1,58 @@
-
+/* 第 2 階段教材：29 字母、14 組組合音、6 聲調比較 */
+window.VLC_DATA.letters = {
+  letters: [
+    { id: 'l01', ch: 'a', name: 'a', type: '母音', sound: '開口「啊」', example_vi: 'ba', example_zh: '爸爸／三', note: '' },
+    { id: 'l02', ch: 'ă', name: 'á', type: '母音', sound: '短促「啊」', example_vi: 'ăn', example_zh: '吃', note: '發音短促' },
+    { id: 'l03', ch: 'â', name: 'ớ', type: '母音', sound: '短促中央「呃」', example_vi: 'cân', example_zh: '公斤／秤', note: '' },
+    { id: 'l04', ch: 'b', name: 'bê', type: '子音', sound: '不送氣「ㄅ」', example_vi: 'bạn', example_zh: '朋友', note: '' },
+    { id: 'l05', ch: 'c', name: 'xê', type: '子音', sound: '不送氣「ㄍ／ㄎ」', example_vi: 'cá', example_zh: '魚', note: '' },
+    { id: 'l06', ch: 'd', name: 'dê', type: '子音', sound: '南越近「ㄧ」／北越近「ㄗ」', example_vi: 'da', example_zh: '皮膚', note: '南北讀法不同' },
+    { id: 'l07', ch: 'đ', name: 'đê', type: '子音', sound: '「ㄉ」', example_vi: 'đi', example_zh: '去', note: '' },
+    { id: 'l08', ch: 'e', name: 'e', type: '母音', sound: '開口較大「ㄝ」', example_vi: 'em', example_zh: '弟弟／妹妹／我', note: '' },
+    { id: 'l09', ch: 'ê', name: 'ê', type: '母音', sound: '較閉口「ㄟ」', example_vi: 'bên', example_zh: '旁邊', note: '' },
+    { id: 'l10', ch: 'g', name: 'gê', type: '子音', sound: '「ㄍ」', example_vi: 'gà', example_zh: '雞', note: '' },
+    { id: 'l11', ch: 'h', name: 'hát', type: '子音', sound: '「ㄏ」', example_vi: 'hoa', example_zh: '花', note: '' },
+    { id: 'l12', ch: 'i', name: 'i', type: '母音', sound: '「ㄧ」', example_vi: 'ít', example_zh: '少', note: '' },
+    { id: 'l13', ch: 'k', name: 'ca', type: '子音', sound: '不送氣「ㄍ／ㄎ」', example_vi: 'kẹo', example_zh: '糖果', note: '' },
+    { id: 'l14', ch: 'l', name: 'e-lờ', type: '子音', sound: '「ㄌ」', example_vi: 'lá', example_zh: '葉子', note: '' },
+    { id: 'l15', ch: 'm', name: 'e-mờ', type: '子音', sound: '「ㄇ」', example_vi: 'mẹ', example_zh: '媽媽', note: '' },
+    { id: 'l16', ch: 'n', name: 'e-nờ', type: '子音', sound: '「ㄋ」', example_vi: 'nước', example_zh: '水／國家', note: '' },
+    { id: 'l17', ch: 'o', name: 'o', type: '母音', sound: '圓唇「喔」', example_vi: 'to', example_zh: '大', note: '' },
+    { id: 'l18', ch: 'ô', name: 'ô', type: '母音', sound: '較緊閉「歐」', example_vi: 'cô', example_zh: '阿姨／姑姑／女士', note: '' },
+    { id: 'l19', ch: 'ơ', name: 'ơ', type: '母音', sound: '放鬆「呃」', example_vi: 'cơm', example_zh: '飯', note: '' },
+    { id: 'l20', ch: 'p', name: 'pê', type: '子音', sound: '「ㄅ」', example_vi: 'pin', example_zh: '電池', note: '多見於外來語' },
+    { id: 'l21', ch: 'q', name: 'cu', type: '子音', sound: '常接 u 讀「ㄍㄨ」', example_vi: 'quê', example_zh: '故鄉', note: '' },
+    { id: 'l22', ch: 'r', name: 'e-rờ', type: '子音', sound: '南越近「ㄖ／ㄧ」／北越近「ㄗ」', example_vi: 'rau', example_zh: '青菜', note: '南北讀法不同' },
+    { id: 'l23', ch: 's', name: 'ét-sì', type: '子音', sound: '南越微捲舌／北越「ㄙ」', example_vi: 'sữa', example_zh: '牛奶', note: '' },
+    { id: 'l24', ch: 't', name: 'tê', type: '子音', sound: '不送氣「ㄉ」', example_vi: 'tôi', example_zh: '我', note: '' },
+    { id: 'l25', ch: 'u', name: 'u', type: '母音', sound: '圓唇「ㄨ」', example_vi: 'ngủ', example_zh: '睡覺', note: '' },
+    { id: 'l26', ch: 'ư', name: 'ư', type: '母音', sound: '不圓唇「ɯ」', example_vi: 'thư', example_zh: '信件', note: '嘴角往兩側拉開' },
+    { id: 'l27', ch: 'v', name: 'vê', type: '子音', sound: '南越常讀近「ㄧ」／北越「v」', example_vi: 'về', example_zh: '回來', note: '南北讀法不同' },
+    { id: 'l28', ch: 'x', name: 'ích-xì', type: '子音', sound: '「ㄙ」', example_vi: 'xe', example_zh: '車子', note: '' },
+    { id: 'l29', ch: 'y', name: 'i dài', type: '母音', sound: '「ㄧ」', example_vi: 'yêu', example_zh: '愛', note: '' }
+  ],
+  combos: [
+    { id: 'c01', ch: 'ch', sound: '近「ㄐ」（不送氣）', example_vi: 'chào', example_zh: '你好／再見' },
+    { id: 'c02', ch: 'gh', sound: '「ㄍ」（接 e, ê, i）', example_vi: 'ghế', example_zh: '椅子' },
+    { id: 'c03', ch: 'gi', sound: '南越近「ㄧ」／北越近「ㄗ」', example_vi: 'giờ', example_zh: '小時／時間' },
+    { id: 'c04', ch: 'kh', sound: '擦音「ㄎ／ㄏ」', example_vi: 'không', example_zh: '不／沒有' },
+    { id: 'c05', ch: 'ng', sound: '鼻音「ŋ」', example_vi: 'ngon', example_zh: '好吃' },
+    { id: 'c06', ch: 'ngh', sound: '鼻音「ŋ」（接 e, ê, i）', example_vi: 'nghe', example_zh: '聽' },
+    { id: 'c07', ch: 'nh', sound: '硬顎鼻音「ㄋㄧ」', example_vi: 'nhà', example_zh: '家／房子' },
+    { id: 'c08', ch: 'ph', sound: '「ㄈ」', example_vi: 'phở', example_zh: '河粉' },
+    { id: 'c09', ch: 'th', sound: '送氣「ㄊ」', example_vi: 'thích', example_zh: '喜歡' },
+    { id: 'c10', ch: 'tr', sound: '南越微捲舌／北越近「ㄐ」', example_vi: 'trà', example_zh: '茶' },
+    { id: 'c11', ch: 'qu', sound: '「ㄍㄨ」', example_vi: 'quán', example_zh: '店家' },
+    { id: 'c12', ch: 'iê', sound: '雙母音「ㄧㄝ」', example_vi: 'tiền', example_zh: '錢' },
+    { id: 'c13', ch: 'uô', sound: '雙母音「ㄨㄛ」', example_vi: 'muốn', example_zh: '想要' },
+    { id: 'c14', ch: 'ươ', sound: '雙母音「ɯə」', example_vi: 'nước', example_zh: '水' }
+  ],
+  tones: [
+    { id: 't01', name: 'ngang（平聲）', mark: '無符號', sample: 'ma', zh: '鬼（常見義；詞義依地區與語境可能有差異）', contour: '33 ━━━ 平穩持平' },
+    { id: 't02', name: 'sắc（銳聲）', mark: 'ˊ', sample: 'má', zh: '媽媽（南越常見）／臉頰（北越常見）', contour: '35 ╱ 由中往上揚' },
+    { id: 't03', name: 'huyền（玄聲）', mark: 'ˋ', sample: 'mà', zh: '但是／而', contour: '21 ╲ 低平緩降' },
+    { id: 't04', name: 'hỏi（問聲）', mark: '̉', sample: 'mả', zh: '墳墓', contour: '313 ╲╱ 下降後微揚' },
+    { id: 't05', name: 'ngã（跌聲）', mark: '˜', sample: 'mã', zh: '馬／代碼（南越口語常與 hỏi 混讀）', contour: '3ʔ5 ╱╱ 斷音後急升' },
+    { id: 't06', name: 'nặng（重聲）', mark: '.', sample: 'mạ', zh: '秧苗', contour: '21ʔ ╻ 低短急降' }
+  ]
+};
