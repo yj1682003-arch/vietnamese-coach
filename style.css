@@ -1,4 +1,4 @@
-/* 我的越南語自學教練 - 第 2 階段高對比直向樣式 */
+/* 我的越南語自學教練 - 第 3 階段高對比直向樣式 */
 :root {
   --bg: #f6f8f5;
   --surface: #ffffff;
@@ -177,6 +177,18 @@ html, body {
   border-color: var(--primary);
 }
 
+.btn-fav {
+  background: var(--surface);
+  color: #b26a00;
+  border-color: #d99a00;
+}
+
+.btn-fav.is-fav {
+  background: #fff3cd;
+  color: #8d5b00;
+  border-color: #d99a00;
+}
+
 .btn-block {
   width: 100%;
   margin-bottom: 10px;
@@ -192,6 +204,48 @@ html, body {
 .btn-row .btn {
   flex: 1;
   min-width: 110px;
+}
+
+.chip-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.chip-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chip-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.word-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.word-example {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #f2f6f3;
+  border-left: 4px solid var(--primary);
+  border-radius: 8px;
 }
 
 .alert {
@@ -325,7 +379,7 @@ html, body {
   margin-bottom: 6px;
 }
 
-select, input[type="number"] {
+select, input[type="number"], input[type="search"] {
   width: 100%;
   min-height: 52px;
   padding: 10px 12px;
