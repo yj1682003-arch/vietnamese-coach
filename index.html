@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="theme-color" content="#1e5631">
   <title>我的越南語自學教練</title>
-  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +13,7 @@
   </header>
 
   <main id="app-main" class="app-main">
-    <div class="loading-box">載入中...</div>
+    <div class="card">載入中...</div>
   </main>
 
   <nav class="bottom-nav" aria-label="主要導覽">
@@ -36,7 +35,6 @@
     </a>
   </nav>
 
-  <!-- 全域資料註冊容器 -->
   <script>
     window.VLC_DATA = {
       letters: null,
@@ -45,30 +43,11 @@
     };
   </script>
 
-  <!-- 教材資料 -->
-  <script src="data/letters.js"></script>
-  <script src="data/words-1.js"></script>
-  <script src="data/sentences-1.js"></script>
-
-  <!-- 核心與功能模組 -->
   <script src="js/core.js"></script>
   <script src="js/home.js"></script>
   <script src="js/settings.js"></script>
-  <script src="js/letters.js"></script>
-  <script src="js/words.js"></script>
-  <script src="js/sentences.js"></script>
-  <script src="js/listening.js"></script>
-  <script src="js/speaking.js"></script>
-  <script src="js/review.js"></script>
-  <script src="js/stats.js"></script>
-  <script src="js/backup.js"></script>
 
   <script>
-    if ('serviceWorker' in navigator && location.protocol === 'https:') {
-      navigator.serviceWorker.register('sw.js').catch(function(err) {
-        console.warn('Service Worker 註冊失敗:', err);
-      });
-    }
     window.addEventListener('DOMContentLoaded', function() {
       VLC.init();
     });
