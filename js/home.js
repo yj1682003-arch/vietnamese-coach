@@ -33,6 +33,7 @@
             '<a href="#review" class="btn">複習中心 (' + dueItems.length + ')</a>' +
             '<a href="#grammar" class="btn btn-secondary">文法造句</a>' +
             '<a href="#sentences" class="btn btn-outline">句型對話</a>' +
+            '<a href="#listen" class="btn btn-outline">聽力錄音</a>' +
             '<a href="#words" class="btn btn-outline">核心單字</a>' +
           '</div>' +
         '</div>';
@@ -64,6 +65,11 @@
         '<h2 class="card-title">文法與造句教室</h2>' +
         '<p>共 ' + gramCount + ' 個單元：基本語序、人稱代名詞、肯定句、否定句、疑問句、時間表達、數量表達、常用助詞、常見句型、中文轉越南文造句。含重組、填空、中越互譯與句型替換。</p>' +
         '<a href="#grammar" class="btn btn-block">進入文法與造句教室</a>' +
+      '</div>' +
+      '<div class="card">' +
+        '<h2 class="card-title">聽力與錄音跟讀</h2>' +
+        '<p>支援「聽句選意」聽力測驗，以及使用手機麥克風進行「錄音跟讀」與本機即時回放比對。</p>' +
+        '<a href="#listen" class="btn btn-block">進入聽力與錄音跟讀</a>' +
       '</div>';
   }
 
